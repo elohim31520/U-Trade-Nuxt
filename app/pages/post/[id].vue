@@ -17,12 +17,12 @@ import type { BlogPost } from '~/types/blog'
 
 const route = useRoute()
 const { locale, t } = useI18n()
-const { data: fetchedPost } = await useAsyncData(`blog-post-${route.params.id as string}`, async () => {
-	const allPosts = await $fetch<BlogPost[]>('/api/blog', {
-		query: { lang: locale.value }, // ← 傳遞語系參數
-	})
-	return allPosts.find((p) => p.id === (route.params.id as string)) || null
-})
+const { data: fetchedPost } = await useAsyncData(`blog-post-${locale.value}-${route.params.id as string}`, () =>
+	// 只拿這一篇，payload 不會夾帶其他文章的全文。找不到時 API 回 204（空內容），統一成 null
+	$fetch<BlogPost | null>('/api/blog', {
+		query: { lang: locale.value, id: route.params.id as string },
+	}).then((post) => post || null)
+)
 
 usePageSeo(computed(() => ({
 	title: fetchedPost.value
