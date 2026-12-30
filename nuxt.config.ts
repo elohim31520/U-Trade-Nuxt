@@ -166,11 +166,12 @@ export default defineNuxtConfig({
 	ssr: true,
 	routeRules: (() => {
 		// 純 CSR 路由(不需要 SEO,登入態相關頁面)
-		const csrRoutes = ['/add-transaction', '/m7', '/my', '/portfolio', '/records', '/market-metrics']
+		const csrRoutes = ['/add-transaction', '/my', '/portfolio', '/records', '/market-metrics']
 
 		// 建置時預先渲染成靜態 HTML 的路由：SSR 內容不依賴請求（沒有 SSR 抓資料、登入狀態由 client 補），
 		// 不需要每次請求都叫醒 Worker 重新渲染（冷啟動一次 SSR 就超過免費方案 10ms CPU）
-		const prerenderRoutes = ['/heatmap', '/monte-carlo-simulation', '/svg']
+		// /m7 預先渲染出來的就是骨架屏，直接開網址時不會先白一片
+		const prerenderRoutes = ['/heatmap', '/m7', '/monte-carlo-simulation', '/svg']
 
 		// 有 swr 快取的路由
 		const swrRoutes: Record<string, number | boolean> = {
