@@ -13,19 +13,25 @@
 			<NuxtPage />
 		</main>
 
+		<p class="px-4 pt-6 text-center text-[11px] leading-relaxed text-gray-500">
+			{{ $t('footer.disclaimer') }}
+		</p>
+
 		<Footer />
 	</div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+	import { computed } from 'vue'
 
-const { t } = useI18n()
+	const { t } = useI18n()
 
-usePageSeo(computed(() => ({
-	title: t('meta.default_title'),
-	description: t('meta.default_description'),
-})))
+	usePageSeo(
+		computed(() => ({
+			title: t('meta.default_title'),
+			description: t('meta.default_description'),
+		}))
+	)
 
-useHead({ script: [{ innerHTML: themeInitScript, tagPosition: 'head' }] })
+	useHead({ script: [{ innerHTML: themeInitScript, tagPosition: 'head' }] })
 </script>

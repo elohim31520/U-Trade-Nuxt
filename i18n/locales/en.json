@@ -174,7 +174,8 @@
 		"portfolio": "Portfolio",
 		"record": "Record",
 		"info": "Info",
-		"my": "My"
+		"my": "My",
+		"disclaimer": "For reference only, not investment advice. Investing involves risk; you are solely responsible for your own decisions."
 	},
 	"image_to_json": {
 		"title": "Upload your transaction screenshot to automatically save transaction records",
