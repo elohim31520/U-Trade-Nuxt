@@ -76,9 +76,9 @@ export default defineNuxtConfig({
 				// Cloudflare 的 _routes.json 最多 100 條規則，Nitro 預設逐檔列出 public 檔案，
 				// 600 多個檔案只列得進前 100 個，其餘（大部分公司 logo）每次都會叫醒 Worker。
 				// 整個資料夾用萬用字元排除，直接由 Pages 靜態服務，不算 Worker 請求也不吃 CPU。
-				// 只放「沒有同名頁面」的資料夾：/card-pack、/my 是頁面路由，不放進來。
+				// 只放「沒有同名頁面」的資料夾：/my 是頁面路由，不放進來。
 				routes: {
-					exclude: ['/logo/*', '/blog/*', '/hot/*', '/avatar/*', '/mock/*', '/card-pack-cosmic/*'],
+					exclude: ['/logo/*', '/blog/*', '/hot/*', '/avatar/*', '/mock/*'],
 				},
 			},
 		},
@@ -102,7 +102,7 @@ export default defineNuxtConfig({
 				clientId: GOOGLE_CLIENT_ID,
 			},
 		],
-		// app/pages/dev/** 是本機專用的學習／除錯頁（例如 /dev/three）。nuxt dev 以外一律從路由表拿掉，
+		// app/pages/dev/** 是本機專用的學習／除錯頁，nuxt dev 以外一律從路由表拿掉，
 		// build／generate 就不會產生它們的 chunk 與路由，也不會被部署到 Cloudflare。
 		(_options, nuxt) => {
 			if (nuxt.options.dev) return
@@ -114,7 +114,7 @@ export default defineNuxtConfig({
 		},
 	],
 	site: {
-		url: WEB_DOMAIN
+		url: WEB_DOMAIN,
 	},
 	sitemap: {
 		// 建置時就產生 sitemap 靜態檔；不然每次爬蟲來抓都要在 Worker 上即時組 XML
@@ -166,15 +166,7 @@ export default defineNuxtConfig({
 	ssr: true,
 	routeRules: (() => {
 		// 純 CSR 路由(不需要 SEO,登入態相關頁面)
-		const csrRoutes = [
-			'/add-transaction',
-			'/m7',
-			'/my',
-			'/portfolio',
-			'/records',
-			'/market-metrics',
-			'/card-pack',
-		]
+		const csrRoutes = ['/add-transaction', '/m7', '/my', '/portfolio', '/records', '/market-metrics']
 
 		// 建置時預先渲染成靜態 HTML 的路由：SSR 內容不依賴請求（沒有 SSR 抓資料、登入狀態由 client 補），
 		// 不需要每次請求都叫醒 Worker 重新渲染（冷啟動一次 SSR 就超過免費方案 10ms CPU）
@@ -223,7 +215,7 @@ export default defineNuxtConfig({
 		kvUrl: KV_URL,
 		apiBaseUrl: API_BASE_URL,
 		public: {
-			isProduction: !import.meta.dev
-		}
-	}
+			isProduction: !import.meta.dev,
+		},
+	},
 })

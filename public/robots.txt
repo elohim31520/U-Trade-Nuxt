@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Allow: /posts
-Allow: /post/info-tesla-elon-musks-vison
 Allow: /companies
 
 Disallow: /login
